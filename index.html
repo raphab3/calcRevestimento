@@ -30,23 +30,22 @@
 
         h2, h3 { color: var(--primary); text-align: center; margin-bottom: 1rem; }
         
-        /* Estilo da Tabela Rápida */
-        .quick-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 2rem;
-            font-size: 0.9rem;
+        /* Estilo dos Cards de Referência (Baseado na sua imagem) */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
         }
 
-        .quick-table th, .quick-table td {
+        .card {
             border: 1px solid #ddd;
-            padding: 8px;
+            padding: 10px;
+            border-radius: 8px;
             text-align: center;
+            font-size: 0.85rem;
+            background: #fff;
         }
-
-        .quick-table th { background-color: #f8f9fa; color: #555; }
-        .quick-table tr:nth-child(even) { background-color: #fefefe; }
-        .highlight-row { font-weight: bold; color: var(--accent); }
 
         .divider {
             border-top: 2px dashed #eee;
@@ -54,7 +53,7 @@
             position: relative;
         }
         .divider::after {
-            content: "OU CALCULE SOB MEDIDA";
+            content: "CALCULAR MINHA MEDIDA";
             position: absolute;
             top: -10px;
             left: 50%;
@@ -89,31 +88,21 @@
         }
 
         .highlight { font-weight: bold; color: var(--accent); font-size: 1.4rem; }
-        .info { font-size: 0.75rem; color: #7f8c8d; margin-top: 10px; line-height: 1.4; }
+        .info { font-size: 0.75rem; color: #7f8c8d; margin-top: 15px; line-height: 1.4; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Guia de Compra (11x45cm)</h2>
+    <h2>Guia de Quantidade</h2>
     
-    <h3>Tabela de Referência</h3>
-    <table class="quick-table">
-        <thead>
-            <tr>
-                <th>Área da Parede</th>
-                <th>Total de Peças*</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>0,5 m²</td><td>12 peças</td></tr>
-            <tr class="highlight-row"><td>1,0 m²</td><td>23 peças</td></tr>
-            <tr><td>1,5 m²</td><td>34 peças</td></tr>
-            <tr class="highlight-row"><td>2,0 m²</td><td>45 peças</td></tr>
-            <tr><td>3,0 m²</td><td>67 peças</td></tr>
-            <tr><td>5,0 m²</td><td>112 peças</td></tr>
-        </tbody>
-    </table>
+    <div class="grid-cards">
+        <div class="card">1 un: 0,0495 m²</div>
+        <div class="card">10 un: 0,495 m²</div>
+        <div class="card">20 un: 0,99 m²</div>
+        <div class="card">50 un: 2,475 m²</div>
+        <div class="card" style="grid-column: span 2;">100 unidades: 4,95 m²</div>
+    </div>
 
     <div class="divider"></div>
 
@@ -128,13 +117,13 @@
     </div>
 
     <div id="resultado" class="result-box">
-        <div style="margin-bottom: 10px;">Área: <span id="area-val">0</span> m²</div>
-        <div>Você vai precisar de:</div>
-        <div id="pecas-val" class="highlight">0 peças</div>
+        <div style="margin-bottom: 10px;">Área Total: <span id="area-val">0</span> m²</div>
+        <div>Sugestão de compra:</div>
+        <div id="pecas-val" class="highlight">0 unidades</div>
     </div>
 
     <p class="info">
-        * Os valores já incluem <strong>10% de margem de segurança</strong> para recortes, quinas e possíveis perdas durante a aplicação.
+        <strong>Dica:</strong> O cálculo acima já inclui uma margem de segurança de 10% para garantir que não falte material nos acabamentos e recortes.
     </p>
 </div>
 
@@ -146,13 +135,13 @@
 
         if (largura > 0 && altura > 0) {
             const area = largura * altura;
-            const areaPeca = 0.11 * 0.45; 
+            const rendimentoUnitario = 0.0495; 
             
-            // (Área total / Área da peça) + 10% de sobra
-            const pecasNecessarias = Math.ceil((area / areaPeca) * 1.10);
+            // Cálculo: Área / 0,0495 + 10% de sobra, arredondado para cima
+            const unidades = Math.ceil((area / rendimentoUnitario) * 1.10);
 
             document.getElementById('area-val').innerText = area.toFixed(2).replace('.', ',');
-            document.getElementById('pecas-val').innerText = pecasNecessarias + " peças";
+            document.getElementById('pecas-val').innerText = unidades + " unidades";
             
             resultBox.style.display = 'block';
         } else {
